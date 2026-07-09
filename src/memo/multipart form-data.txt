@@ -1,0 +1,21 @@
+(강의자료를 꼭 동시에 참조할 것)
+HTML 폼 전송 방식
+ ・application/x-www-form-urlencoded
+・ multipart/form-data
+
+ ・application/x-www-form-urlencoded
+-> 이 Content-type에서는 HTTP BODY에 username=김&age=20와 같이 key-value 형식으로 입력이 된다. 
+
+
+・ multipart/form-data
+-> 그러나 우리가 잘 생각해보면 form으로 뭔가를 보낼 때에는 문자/바이너리 파일을 동시에 보낸다. 
+이때에 바이너리 파일은 key-value 형태로 표현할 수가 없다. 이러한 문제점을 해결하기 위하여 multipart/form-data가 탄생하였다. 
+이때에는 반드시 HTML form 태그 내부에서 enctype="multipart/form-data"라고 명시를 해줘야 한다.
+(자세한 것은 강의자료 참고)
+
+
+mvc2 강의에서 굳이 파일업로드 섹션이 있는 이유는 multipart/form-data는 application/x-www-form-urlencoded 복잡하다. 
+왜냐하면 HTTP BODY를 보면 알겠지만 여러 다른 종류의 파트로 나뉘어서 서버로 들어 오는데, 이 복잡한 형식의 데이터를 서버에서 다루는 방법을 학습할 필요가 있어서 이다. 
+
+
+
